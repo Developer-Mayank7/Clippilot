@@ -1,0 +1,6 @@
+{
+  "name": "ClipPilot",
+  "description": "AI-powered YouTube clipping productivity manager, earnings tracker, channel analyst, and home-screen widget.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
