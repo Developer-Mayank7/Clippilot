@@ -1,0 +1,52 @@
+ClipPilot setup guide (all free)
+
+PART A. Put the app on your phone (laptop, 5 minutes)
+  1. Unzip. Use the folder named  dist  (that is the finished, fast version).
+  2. Go to app.netlify.com/drop and drag the dist folder onto the page.
+  3. Open the https link in Chrome on your Galaxy M12, menu > Add to Home screen.
+  Keep the address: you need it below. Updating later: drag the new dist folder again
+  (the app shows "A new version is ready. Reload").
+
+PART B. Gemini AI (pick one)
+  Simple (easiest):
+    1. aistudio.google.com > Get API key > create key.
+    2. In the app: AI tab > Connect > paste the key > Test > Save.
+    The key stays on your phone and goes only to Google. Do NOT paste it anywhere else.
+  Secure (key never on the phone):
+    1. Create a free Cloudflare account > Workers & Pages > Create Worker, name it clippilot-ai.
+    2. Edit code: paste all of backend/worker.js, Deploy.
+    3. Settings > Variables and Secrets:
+         GEMINI_API_KEY  (Secret)  your Gemini key
+         APP_TOKEN       (Secret)  a long random string you invent
+         ALLOWED_ORIGIN  (Text)    your app address from Part A, no slash at the end
+         GEMINI_MODEL    (Text, optional) default gemini-3.5-flash-lite
+    4. In the app: AI tab > Connect > Secure > Worker address + token > Test > Save.
+  If you see "model not found" or "free limit reached", change the model name
+  (see ai.google.dev/gemini-api/docs/models).
+
+PART C. YouTube Channel Analyst (public data, free)
+  1. console.cloud.google.com > create a project.
+  2. APIs & Services > Library > "YouTube Data API v3" > Enable.
+  3. Credentials > Create credentials > API key. Restrict it to YouTube Data API v3.
+  4. In the app: Home > Channel Analyst > Connect channel > your @handle (or channel link)
+     and the key > Allow and sync.
+  The free quota (10,000 units a day) is far more than needed: a full sync of 500 videos
+  costs about 20 units. The app syncs when you open it, at most twice a day.
+
+PART D. Watch time and retention (optional, needs your Google sign-in)
+  This is private to you, so YouTube only shares it through sign-in.
+  1. Same Google Cloud project: Library > enable "YouTube Analytics API".
+  2. APIs & Services > OAuth consent screen: User type External, fill the basics, and add
+     your own Google account under Test users. (Stay in Testing mode; it is free.)
+  3. Credentials > Create credentials > OAuth client ID > Web application.
+     Authorized JavaScript origins: your app address from Part A.
+  4. In the app: Channel Analyst > Connect Google (optional) > paste the client ID.
+  The sign-in token is kept in memory only and expires after about an hour, so tap
+  Connect Google when you want fresh watch-time numbers.
+
+Privacy notes
+  - Keys live only in this phone's app storage. They are not in the code and not in backups.
+  - What goes to Gemini: counts and totals, saved notes, and (only if you allow it) titles
+    and view/like/comment counts of your public videos. Never clip titles from the tracker,
+    never account details.
+  - On Gemini's free tier Google may use prompts to improve its products.

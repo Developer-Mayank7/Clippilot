@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ClipPilot</string>
+    <string name="widget_label">ClipPilot today</string>
+    <string name="widget_description">Today\'s clips against your daily target, with quick add buttons.</string>
+</resources>

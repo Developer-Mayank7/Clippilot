@@ -1,0 +1,84 @@
+CLIPPILOT ANDROID APP (WITH HOME-SCREEN WIDGET)  -  how to get the APK
+======================================================================
+
+You need: a laptop, a free GitHub account, and your phone. About 15 minutes.
+Nothing is paid. GitHub builds the APK for you in the cloud.
+
+WHAT YOU GET
+- The same ClipPilot app, installed like a normal Android app.
+- A real home-screen widget (4x2): today's count against your target, a progress bar,
+  Edited / Waiting / Streak, and two buttons: "+ Edited" and "+ Uploaded".
+- Widget buttons work even when the app is closed. The taps are saved and added to
+  your records the next time you open ClipPilot.
+- At midnight the widget rolls over to a new day by itself.
+- REMINDERS WHILE THE APP IS CLOSED: phone notifications, spread between 11:00 and 20:00
+  (3 a day by default; change it in More, Reminders per day). The text adapts, for example
+  "You have uploaded 1 of 3 today. 2 more to reach your minimum." They stop for the day once you reach
+  your ideal target, have a Snooze 1h button and a + Uploaded button, and stay quiet while the app is open.
+  A snoozed reminder does not use up one of the day's reminders.
+
+STEP 1 - Put the project on GitHub
+1. Sign in at github.com. Click the + at the top right, then New repository.
+2. Name it "clippilot". Choose Private. Click Create repository.
+3. On the new page click "uploading an existing file".
+4. Unzip ClipPilot-v4.zip on your laptop. Open the "clippilot" folder inside.
+5. Select EVERYTHING inside that folder (including the hidden ".github" folder) and drag it
+   into the GitHub page. Click Commit changes.
+   (If your computer hides the ".github" folder, see "If .github did not upload" below.)
+
+STEP 2 - Build the APK
+1. In your repository click the "Actions" tab. If asked, click "I understand my workflows, enable them".
+2. Click "Build ClipPilot APK" on the left, then "Run workflow", then the green Run workflow button.
+3. Wait 4 to 8 minutes until it shows a green tick.
+4. Click that run. At the bottom, under "Artifacts", download "ClipPilot-apk" (a zip).
+5. Unzip it. Inside is app-debug.apk. Send it to your phone (Google Drive, WhatsApp to yourself, USB).
+
+STEP 3 - Install on the phone
+1. Open app-debug.apk on the phone. Android will ask to allow installs from that app
+   (Drive / Files / Chrome). Allow it, then Install. A Play Protect "unknown app" warning
+   is normal because this is your own app, not from the Play Store.
+2. Open ClipPilot once.
+3. Long-press an empty spot on the home screen, tap Widgets, find "ClipPilot today",
+   and drag it onto the home screen.
+
+MAKE REMINDERS RELIABLE ON SAMSUNG (IMPORTANT)
+1. Open ClipPilot, go to More, Reminders, tap "Send a test reminder". A notification should appear.
+   On Android 13 or newer, tap Allow when the phone asks about notifications. If you said no, the
+   More screen shows an "Open notification settings" button.
+2. Samsung puts unused apps to sleep, which can stop reminders. Fix it once:
+   Settings, Apps, ClipPilot, Battery, choose "Unrestricted".
+   Also Settings, Battery, Background usage limits: turn OFF "Put unused apps to sleep" or make sure ClipPilot
+   is not in the sleeping apps list.
+3. Reminder times are approximate (they can be a few minutes late when the phone is idle). That is normal Android behaviour
+   for apps that save battery.
+4. After you restart the phone, reminders come back by themselves. Open the app once after a fresh install or update.
+
+MOVING YOUR OLD DATA
+The Android app keeps its own data, separate from the browser version.
+In the OLD version (browser): More, Export backup.
+In the NEW app: More, Restore backup, pick that file.
+Do this before you start using the new app daily.
+
+THINGS THAT DIFFER IN THE ANDROID APP
+- Reminders need your numbers: open ClipPilot at least once after installing so it can read your targets.
+- "Connect Google" for watch-time and retention (the optional Analytics sign-in) does not work
+  inside the app. Everything else in the Channel Analyst works. If you want that extra data,
+  use the browser version for it.
+- Gemini direct mode and the YouTube key work as before. If you use the Cloudflare Worker,
+  set its ALLOWED_ORIGIN to https://appassets.androidplatform.net
+- If you restricted your YouTube API key to a website, add https://appassets.androidplatform.net/*
+  to its allowed referrers, or remove the website restriction.
+- Updates: a new version means building and installing a new APK (install over the old one,
+  your data stays).
+- Uninstalling the app deletes its data. Export a backup first.
+
+IF .github DID NOT UPLOAD
+In the repository click Add file, then Create new file. In the name box type exactly:
+   .github/workflows/build-apk.yml
+Open android/build-apk.yml.txt from the zip, copy everything, paste it into the big box,
+and click Commit changes. Then continue from Step 2.
+
+IF THE BUILD FAILS (red cross)
+Click the failed run, click the "build" job, and open the step with the red cross.
+Send me the last 30 lines of that step and I will fix it. I could not compile the Android
+code in my own workspace (no Android tools are available there), so a first-run error is possible.
